@@ -1,0 +1,18 @@
+## 此檔案為測試用途，與 helm chart 無關 (使用 docker-compose 會變成兩顆不同的 POD)
+version: "3"
+services:
+    nextjs:
+        build: .
+        # container_name: nextjs
+        ports:
+            - "3000:3000"
+
+    nginx:
+        build: ./nginx
+        # context: ./nginx
+        # dockerfile: Dockerfile-nginx
+        container_name: nginx
+        ports:
+            - "51022:80"
+        depends_on:
+            - nextjs

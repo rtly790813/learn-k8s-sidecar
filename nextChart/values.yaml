@@ -1,0 +1,19 @@
+replicaCount: 1
+
+nodeApp:
+  image:
+    repository: next-app
+    tag: "latest"
+    pullPolicy: IfNotPresent
+  port: 3000
+
+nginxServer:
+  image:
+    repository: nginx-server
+    tag: "latest"
+    pullPolicy: IfNotPresent
+  port: 80
+
+service:
+  type: ClusterIP
+  port: 51022

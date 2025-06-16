@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-app
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}-app
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}-app
+    spec:
+      containers:
+        - name: node-app
+          image: {{ .Values.nodeApp.image.repository }}:{{ .Values.nodeApp.image.tag }}
+          imagePullPolicy: {{ .Values.nodeApp.image.pullPolicy }}
+          ports:
+            - containerPort: {{ .Values.nodeApp.port }}
+        - name: nginx-server
+          image: {{ .Values.nginxServer.image.repository }}:{{ .Values.nginxServer.image.tag }}
+          imagePullPolicy: {{ .Values.nginxServer.image.pullPolicy }}
+          ports:
+            - containerPort: {{ .Values.nginxServer.port }}
