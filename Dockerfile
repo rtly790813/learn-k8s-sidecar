@@ -5,6 +5,13 @@ ENV USER=default
 ENV USER_UID=1001
 ENV USER_GID=100
 
+RUN yum update -y && \
+    yum install -y curl && \
+    yum clean all && \
+    rm -rf /var/cache/yum/*
+
+WORKDIR /app
+
 # 複製本機 build 好的產物
 COPY dist/standalone ./
 COPY dist/public ./public
