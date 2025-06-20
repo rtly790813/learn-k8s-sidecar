@@ -58,3 +58,18 @@ kubectl port-forward svc/next-app-service 51022:51022
 ```
 helm uninstall next-app
 ```
+
+## 比較使用 Node express 做動態壓縮效果
+
+透過 root 層 server.js 啟動 standalone server.js 3001 port
+並且在 root server.js 執行預壓縮
+最後透過 3000 port proxy 到 3001
+
+執行
+
+```
+node server.js
+```
+
+查看未壓縮結果 localhost:3001
+查看動態壓縮結果 localhost:3000
