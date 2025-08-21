@@ -15,7 +15,18 @@ const nextConfig: NextConfig = {
 
   /* config options here */
   output: "standalone",
-  compress: false,
+  basePath: '/client',
+  compress: true,
+  async rewrites() {
+    return [
+      {
+        source: '/Actuator/Health',
+        destination: 'http://localhost:3000/client/api/healthy',
+        basePath: false,
+      },
+    
+    ];
+  },
 };
 
 export default nextConfig;

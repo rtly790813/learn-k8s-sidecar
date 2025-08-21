@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: next-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: next-app
+  template: # Can use `kubectl get pods` to check the pod status
+    metadata:
+      labels:
+        app: next-app
+    spec:
+      containers:
+        - name: node-app
+          image: next-app:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+        # - name: nginx-server
+        #   image: nginx-server:latest
+        #   imagePullPolicy: IfNotPresent
+        #   ports:
+        #     - containerPort: 80
+      initContainers:
+        - name: nginx-server
+          image: nginx-server:latest
+          imagePullPolicy: IfNotPresent
+          restartPolicy: Always
+          ports:
+            - containerPort: 80 # This should match the containerPort of the nginx-server
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: next-service # Can use `kubectl get svc` to check the service name
+spec:
+  type: ClusterIP
+  ports:
+    - port: 51022 # This is the port exposed by the service
+      targetPort: 80  # This should match the containerPort of the nginx-server
+      protocol: TCP
+      name: http
+  selector:
+    app: next-app # This should match the label of the pod
